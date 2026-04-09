@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-nexus-cyan: #00f2ff;
+  --color-nexus-blue: #0066ff;
+  --color-nexus-purple: #7000ff;
+  --color-nexus-bg: #020617;
+}
+
+@layer base {
+  body {
+    @apply bg-nexus-bg text-white overflow-x-hidden selection:bg-nexus-cyan selection:text-black;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .nexus-panel {
+    @apply bg-black/40 backdrop-blur-xl border border-nexus-cyan/20 relative;
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.05);
+  }
+
+  .nexus-panel::before {
+    content: '';
+    @apply absolute -top-[1px] -left-[1px] w-4 h-4 border-t-2 border-l-2 border-nexus-cyan z-10;
+  }
+
+  .nexus-panel::after {
+    content: '';
+    @apply absolute -bottom-[1px] -right-[1px] w-4 h-4 border-b-2 border-r-2 border-nexus-cyan z-10;
+  }
+
+  .nexus-input {
+    @apply w-full bg-black/60 border border-nexus-cyan/20 p-3 text-nexus-cyan font-mono text-sm outline-none transition-all focus:border-nexus-cyan focus:shadow-[0_0_10px_rgba(0,242,255,0.2)];
+  }
+
+  .nexus-button {
+    @apply w-full py-3 bg-transparent border border-nexus-cyan text-nexus-cyan font-mono font-bold uppercase tracking-[0.2em] transition-all hover:bg-nexus-cyan hover:text-black hover:shadow-[0_0_20px_rgba(0,242,255,0.4)] active:scale-95;
+  }
+
+  .vhs-overlay {
+    @apply fixed inset-0 pointer-events-none z-50;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 2px, 3px 100%;
+  }
+
+  .vhs-scanline {
+    @apply fixed inset-0 pointer-events-none z-50;
+    background: linear-gradient(to bottom, transparent, rgba(0, 242, 255, 0.05) 50%, transparent);
+    background-size: 100% 100px;
+    animation: scanline 12s linear infinite;
+  }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.star-field {
+  @apply fixed inset-0 pointer-events-none;
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 50px 160px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 90px 40px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 130px 80px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 160px 120px, #fff, rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  animation: stars 100s linear infinite;
+  opacity: 0.3;
+}
+
+@keyframes stars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-200px); }
+}
+
+.shooting-star {
+  @apply absolute w-[2px] h-[100px] bg-gradient-to-t from-nexus-cyan to-transparent opacity-0;
+  animation: shooting 5s linear infinite;
+}
+
+@keyframes shooting {
+  0% { transform: translate(0, 0) rotate(-45deg); opacity: 0; }
+  10% { opacity: 1; }
+  20% { transform: translate(-500px, 500px) rotate(-45deg); opacity: 0; }
+  100% { opacity: 0; }
+}
